@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: flowpulse
+
+server:
+  port: 8080
+
+nats:
+  enabled: true
+  url: nats://localhost:4222
+  jetstream:
+    enabled: true
+    stream-name: FLOWPULSE_TELEMETRY
+    retention-hours: 168
+    consumer-name: flowpulse-telemetry-consumer
+    replicas: 1
+    auto-create-stream: true
+    ack-wait-seconds: 30
+    max-deliver: 5
+    max-ack-pending: 1000
+  subjects:
+    aggregate-arrived: flowpulse.telemetry.aggregate.arrived
+    vessel-event-detected: flowpulse.events.vessel.detected
+    backfill-received: flowpulse.telemetry.backfill.received
+    mode-transition: flowpulse.vessel.mode.transition
+    telemetry-aggregate: flowpulse.telemetry.aggregate.arrived
+    telemetry-partitioned: "flowpulse.*.telemetry.>"
+    fleet-intel-anomaly: flowpulse.fleetintel.anomaly
+    fleet-intel-insight: flowpulse.fleetintel.insight
+    decision-recommendation: flowpulse.decision.recommendation
+    alert-triggered: flowpulse.alert.triggered
+
+logging:
+  level:
+    com.flowpulse: DEBUG
