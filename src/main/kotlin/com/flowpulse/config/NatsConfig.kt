@@ -44,7 +44,7 @@ class NatsConfig(
             .connectionTimeout(Duration.ofSeconds(5))
             .reconnectWait(Duration.ofSeconds(1))
             .maxReconnects(-1)
-            .connectionListener { conn, type -> logger.info { "NATS connection event: $type" } }
+            .connectionListener { _, type -> logger.info { "NATS connection event: $type" } }
             .build()
 
         val connection = Nats.connect(options)
