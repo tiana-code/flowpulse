@@ -54,7 +54,7 @@ class NatsEventPublisher(
             timestamp = Instant.now(),
             orgId = orgId,
             userId = userId,
-            dataSource = dataSource?.let { DataSource.valueOf(it.uppercase()) }
+            dataSource = dataSource?.let { runCatching { DataSource.valueOf(it.uppercase()) }.getOrNull() }
         )
         val payload = objectMapper.writeValueAsBytes(event)
 
