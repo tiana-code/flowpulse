@@ -1,6 +1,6 @@
 # flowpulse - Event-Driven Messaging Pipeline (NATS JetStream + SSE)
 
-A Kotlin/Spring Boot module for production-grade event-driven messaging with NATS JetStream, durable consumers with at-least-once delivery semantics, and real-time SSE polling via Kotlin Flow.
+A Kotlin/Spring Boot module for event-driven messaging with NATS JetStream, durable consumers with at-least-once delivery, and real-time SSE polling via Kotlin Flow.
 
 ![Dashboard](img/sc.png)
 
